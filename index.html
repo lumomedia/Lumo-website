@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="el" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lumo · Οθόνες στα ταξί της Αθήνας</title>
+  <meta name="description" content="Η Lumo είναι δίκτυο οθονών μέσα στα ταξί της Αθήνας. Η διαφήμισή σου παίζει μόνο όταν υπάρχει επιβάτης.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Lumo · Κάθε διαδρομή, μια βιτρίνα.">
+  <meta property="og:description" content="Οθόνες 12,2″ στα ταξί της Αθήνας. Η διαφήμισή σου παίζει μόνο όταν υπάρχει επιβάτης.">
+  <meta property="og:image" content="https://lumomedia.gr/assets/logo.png">
+  <meta property="og:url" content="https://lumomedia.gr/">
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <link rel="canonical" href="https://lumomedia.gr/">
+  <link rel="alternate" hreflang="el" href="https://lumomedia.gr/">
+  <link rel="alternate" hreflang="en" href="https://lumomedia.gr/en/">
+  <link rel="alternate" hreflang="x-default" href="https://lumomedia.gr/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=89">
+  <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("lumo-theme")==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="lumo-logo" viewBox="212 675 1176 250">
+      <circle cx="1264" cy="800" r="124" style="fill: var(--logo-back, #FFD52D)"/>
+      <path d="M212 679H268V864H377V917H212Z"/>
+      <path d="M412 683H466V818C466 858 482 876 511 876C540 876 557 858 557 818V683H611V818C611 862 604 882 588 898C570 915 545 923 511 923C477 923 452 915 434 898C418 882 412 862 412 818Z"/>
+      <path d="M655 683H709V705C730 685 746 677 771 677C797 677 816 689 829 711C846 688 868 677 898 677C951 677 977 708 977 772V917H923V786C923 744 913 724 888 724C860 724 844 744 844 795V917H790V786C790 744 780 724 755 724C727 724 709 744 709 795V917H655Z"/>
+      <circle cx="1137" cy="800" r="124"/>
+    </symbol>
+    <symbol id="flag-gr" viewBox="0 0 27 18" preserveAspectRatio="xMidYMid slice"><rect width="27" height="18" fill="#0D5EAF"/><path d="M0 3h27M0 7h27M0 11h27M0 15h27" stroke="#fff" stroke-width="2"/><rect width="10" height="10" fill="#0D5EAF"/><path d="M5 0v10M0 5h10" stroke="#fff" stroke-width="2"/></symbol>
+    <symbol id="flag-gb" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bright" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="qr" viewBox="0 0 25 25"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM11 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="10" height="6" rx="3"/><path d="M9 12h14l-1.5 9h-11z"/><path d="M8 21h16l1 4H7z"/><path d="M10 25v4M22 25v4"/></g></symbol>
+    <symbol id="i-wheel" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="3"/><path d="M4.5 13.5l8.6 1.6M27.5 13.5l-8.6 1.6M16 19v9"/></g></symbol>
+    <symbol id="i-mega" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 13v6h5l12 6V7L10 13z"/><path d="M10 19l2 7h4l-2-6"/><path d="M26 12.5a5 5 0 0 1 0 7"/></g></symbol>
+    <symbol id="i-shop" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 12l2-7h18l2 7"/><path d="M5 12a3.7 3.7 0 0 0 7.3 0 3.7 3.7 0 0 0 7.4 0 3.7 3.7 0 0 0 7.3 0"/><path d="M7 15v13h18V15"/><path d="M13 28v-7h6v7"/></g></symbol>
+  </svg>
+  <a class="skip" href="#who" data-en="Skip to content">Μετάβαση στο περιεχόμενο</a>
+  <div class="scrollbar" aria-hidden="true"><span id="scrollbar"></span></div>
+
+  <header class="top" id="top-bar">
+    <div class="top__in">
+      <a href="#intro" class="top__logo" aria-label="Lumo"><svg><use href="#lumo-logo"/></svg></a>
+      <nav class="top__nav" aria-label="Ενότητες">
+        <a href="#ride" data-en="How it works">Πώς δουλεύει</a>
+        <a href="#device" data-en="The screen">Η οθόνη</a>
+        <a href="#who" data-en="Advertisers">Διαφημιζόμενοι</a>
+        <a href="#owners" data-en="Taxi owners">Ιδιοκτήτες ταξί</a>
+      </nav>
+      <div class="top__actions">
+        <button class="icon-btn" type="button" id="theme" aria-label="Φωτεινό θέμα" aria-pressed="true"><svg class="theme__moon"><use href="#i-moon"/></svg><svg class="theme__sun"><use href="#i-bright"/></svg></button>
+        <a class="icon-btn" href="en/" hreflang="en" lang="en" id="lang" aria-label="English"><svg><use href="#flag-gb"/></svg></a>
+        <a href="#contact" class="btn btn--sm magnet" data-en="Book a demo">Κλείσε demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Night road, the live screen floating over it -->
+    <section class="hero" id="intro">
+      <div class="hero__sky" aria-hidden="true">
+        <div class="hero__glow"></div>
+        <div class="road"><div class="road__plane"><span class="road__lane"></span></div></div>
+        <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="wrap hero__in">
+        <h1 class="hero__title tt" id="hero-h1" aria-label="Κάθε διαδρομή, μια βιτρίνα.">Κάθε διαδρομή, μια βιτρίνα.</h1>
+        <div class="hero__mid">
+          <div class="hero__copy">
+            <p class="hero__lede" data-en="12.2-inch screens in the back seat of Athens taxis. Your ad plays only when a passenger is there. Right now, the passenger is you.">Οθόνες 12,2″ στο πίσω κάθισμα των ταξί της Αθήνας. Η διαφήμισή σου παίζει μόνο όταν υπάρχει επιβάτης. Αυτή τη στιγμή, ο επιβάτης είσαι εσύ.</p>
+          </div>
+          <div class="hero__act">
+            <div class="hero__cta">
+              <a href="#contact" class="btn btn--big magnet" data-en="Book a demo">Κλείσε demo</a>
+              <a href="#ride" class="btn btn--ghost" data-en="See how it works">Δες πώς δουλεύει</a>
+            </div>
+            <button type="button" class="switch" id="passenger" role="switch" aria-checked="true">
+              <span class="switch__track"><span class="switch__knob"></span></span>
+              <span data-en="Passenger in the taxi">Επιβάτης στο ταξί</span>
+            </button>
+          </div>
+        <div class="hero__stage" id="stage">
+          <div class="hero__device">
+          <div class="device" id="screen">
+            <span class="device__cam" aria-hidden="true"></span>
+            <div class="screen" id="tv">
+              <aside class="screen__side">
+                <svg class="side__logo" aria-hidden="true"><use href="#lumo-logo"/></svg>
+                <div class="side__now">
+                  <p class="side__time" id="side-time">18:40</p>
+                  <p class="side__place"><span id="side-area">Πλάκα</span>, <span id="side-temp">21°C</span></p>
+                  <p class="side__sky" id="side-sky">Αίθριος</p>
+                </div>
+                <a class="side__qr" href="#contact" aria-label="QR: lumomedia.gr">
+                  <svg class="qr"><use href="#qr"/></svg>
+                  <span data-en="Scan for lumomedia.gr">Σκάναρε για το lumomedia.gr</span>
+                </a>
+              </aside>
+
+              <div class="screen__surface" id="surface" tabindex="0" role="region" aria-label="Διαφημίσεις στην οθόνη">
+                <div class="ads" id="ads">
+                  <!-- Sample ads for imaginary advertisers -->
+                  <article class="ad ad--house is-on" data-area="Πλάκα" data-area-en="Plaka" data-time="18:40" data-temp="21" data-sky="Αίθριος|Clear">
+                    <div class="ad__body">
+                      <svg class="ad__logo" aria-hidden="true"><use href="#lumo-logo"/></svg>
+                      <h3 class="ad__title" data-en="This spot is yours.">Αυτή η θέση είναι δική σου.</h3>
+                      <a href="#contact" class="ad__cta" data-en="Book a demo">Κλείσε demo</a>
+                    </div>
+                    <div class="ad__qr" aria-hidden="true"><svg class="qr"><use href="#qr"/></svg><span>lumomedia.gr</span></div>
+                  </article>
+                  <article class="ad ad--roof" data-area="Σύνταγμα" data-area-en="Syntagma" data-time="18:52" data-temp="20" data-sky="Λίγα σύννεφα|A few clouds">
+                    <img src="assets/city/koukaki-800.webp" srcset="assets/city/koukaki-800.webp 800w, assets/city/koukaki-1600.webp 1600w" sizes="(max-width: 900px) 70vw, 520px" alt="Η Ακρόπολη πάνω από τις στέγες του Μοναστηρακιού, στο σούρουπο" data-en-alt="The Acropolis above the rooftops of Monastiraki at dusk" fetchpriority="high">
+                    <div class="ad__body">
+                      <p class="ad__brand">Αστέρι Rooftop</p>
+                      <h3 class="ad__title" data-en="Cocktails facing the Acropolis.">Κοκτέιλ με θέα την Ακρόπολη.</h3>
+                      <button type="button" class="ad__cta" data-en="Tap for 15% off">Πάτα για −15%</button>
+                    </div>
+                    <div class="ad__offer" hidden>
+                      <p class="ad__brand">Αστέρι Rooftop</p>
+                      <p class="ad__big">−15%</p>
+                      <p class="ad__code"><span class="code"></span></p>
+                      <p class="ad__small" data-en="Show this code at the bar tonight.">Δείξε τον κωδικό στο μπαρ, απόψε.</p>
+                    </div>
+                  </article>
+                  <article class="ad ad--grill" data-area="Πανεπιστημίου" data-area-en="Panepistimiou" data-time="19:05" data-temp="19" data-sky="Αίθριος|Clear">
+                    <div class="ad__embers" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="ad__body">
+                      <p class="ad__brand">Το Κάρβουνο</p>
+                      <h3 class="ad__title" data-en="Hungry? Souvlaki, 300 m from here.">Πεινάς; Σουβλάκι, 300 μέτρα από εδώ.</h3>
+                      <button type="button" class="ad__cta" data-en="Tap for free fries">Πάτα για δωρεάν πατάτες</button>
+                    </div>
+                    <div class="ad__offer" hidden>
+                      <p class="ad__brand">Το Κάρβουνο</p>
+                      <p class="ad__big" data-en="Free fries">Δωρεάν πατάτες</p>
+                      <p class="ad__code"><span class="code"></span></p>
+                      <p class="ad__small" data-en="With every portion, tonight.">Με κάθε μερίδα, απόψε.</p>
+                    </div>
+                  </article>
+                  <article class="ad ad--flower" data-area="Γκάζι" data-area-en="Gazi" data-time="19:14" data-temp="19" data-sky="Αίθριος|Clear">
+                    <div class="ad__bloom" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><i></i></div>
+                    <div class="ad__body">
+                      <p class="ad__brand">Βιολέτα · Ανθοπωλείο</p>
+                      <h3 class="ad__title" data-en="Flowers for tonight. Ready in 5 minutes.">Λουλούδια για απόψε. Έτοιμα σε 5 λεπτά.</h3>
+                      <button type="button" class="ad__cta" data-en="Tap for 10% off">Πάτα για −10%</button>
+                    </div>
+                    <div class="ad__offer" hidden>
+                      <p class="ad__brand">Βιολέτα · Ανθοπωλείο</p>
+                      <p class="ad__big">−10%</p>
+                      <p class="ad__code"><span class="code"></span></p>
+                      <p class="ad__small" data-en="On any bouquet, today.">Σε κάθε μπουκέτο, σήμερα.</p>
+                    </div>
+                  </article>
+                  <article class="ad ad--bake" data-area="Κουκάκι" data-area-en="Koukaki" data-time="19:26" data-temp="18" data-sky="Συννεφιά|Cloudy">
+                    <div class="ad__bun" aria-hidden="true"><span></span></div>
+                    <div class="ad__body">
+                      <p class="ad__brand">Φούρνος της Γειτονιάς</p>
+                      <h3 class="ad__title" data-en="Warm koulouri, 200 m from here.">Ζεστό κουλούρι, 200 μέτρα από εδώ.</h3>
+                      <button type="button" class="ad__cta" data-en="Tap for a free coffee">Πάτα για δωρεάν καφέ</button>
+                    </div>
+                    <div class="ad__offer" hidden>
+                      <p class="ad__brand">Φούρνος της Γειτονιάς</p>
+                      <p class="ad__big" data-en="Free coffee">Δωρεάν καφές</p>
+                      <p class="ad__code"><span class="code"></span></p>
+                      <p class="ad__small" data-en="With any koulouri, today.">Με κάθε κουλούρι, σήμερα.</p>
+                    </div>
+                  </article>
+                  
+                </div>
+                <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+                <span class="ad__tag" data-en="Ad · sample">Διαφήμιση · δείγμα</span>
+                <div class="dots" id="dots" aria-hidden="true"></div>
+                <div class="sleep" id="sleep" aria-hidden="true">
+                  <svg class="sleep__logo"><use href="#lumo-logo"/></svg>
+                  <p data-en="No passenger. No ads.">Κανένας επιβάτης. Καμία διαφήμιση.</p>
+                </div>
+                <div class="screen__dim" aria-hidden="true"></div>
+              </div>
+
+              <div class="screen__bar">
+                <label class="slider">
+                  <button type="button" class="slider__icon" id="mute" aria-label="Σίγαση" aria-pressed="false"><svg><use href="#i-volume"/></svg></button>
+                  <input type="range" id="volume" min="0" max="100" value="60" aria-label="Ένταση">
+                </label>
+                <svg class="bar__logo" aria-hidden="true"><use href="#lumo-logo"/></svg>
+                <label class="slider slider--right">
+                  <input type="range" id="brightness" min="30" max="100" value="100" aria-label="Φωτεινότητα">
+                  <button type="button" class="slider__icon" id="bright-step" aria-label="Φωτεινότητα: αλλαγή επιπέδου"><svg><use href="#i-bright"/></svg></button>
+                </label>
+              </div>
+            </div>
+          </div>
+          </div>
+
+        </div>
+          <p class="hero__note" data-en="Tap an offer on the screen. Sample ads for imaginary businesses.">Πάτα μια προσφορά στην οθόνη. Δείγματα για φανταστικές επιχειρήσεις.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 2. All over Attica: a quiet line of neighbourhoods, drifting by -->
+    <section class="areas" aria-labelledby="areas-title">
+      <p class="areas__label" id="areas-title"><span class="areas__dot" aria-hidden="true"></span><span data-en="On the road all over Attica">Στους δρόμους όλης της Αττικής</span></p>
+      <div class="areas__belt">
+        <p class="areas__track" data-en="<i>Kolonaki</i><i>Kifisia</i><i>Piraeus</i><i>Chalandri</i><i>Glyfada</i><i>Marousi</i><i>Koukaki</i><i>Pangrati</i><i>Nea Smyrni</i><i>Psychiko</i><i>Peristeri</i><i>Exarchia</i><i>Voula</i><i>Gazi</i>"><i>Κολωνάκι</i><i>Κηφισιά</i><i>Πειραιάς</i><i>Χαλάνδρι</i><i>Γλυφάδα</i><i>Μαρούσι</i><i>Κουκάκι</i><i>Παγκράτι</i><i>Νέα Σμύρνη</i><i>Ψυχικό</i><i>Περιστέρι</i><i>Εξάρχεια</i><i>Βούλα</i><i>Γκάζι</i></p>
+        <p class="areas__track" aria-hidden="true" data-en="<i>Kolonaki</i><i>Kifisia</i><i>Piraeus</i><i>Chalandri</i><i>Glyfada</i><i>Marousi</i><i>Koukaki</i><i>Pangrati</i><i>Nea Smyrni</i><i>Psychiko</i><i>Peristeri</i><i>Exarchia</i><i>Voula</i><i>Gazi</i>"><i>Κολωνάκι</i><i>Κηφισιά</i><i>Πειραιάς</i><i>Χαλάνδρι</i><i>Γλυφάδα</i><i>Μαρούσι</i><i>Κουκάκι</i><i>Παγκράτι</i><i>Νέα Σμύρνη</i><i>Ψυχικό</i><i>Περιστέρι</i><i>Εξάρχεια</i><i>Βούλα</i><i>Γκάζι</i></p>
+      </div>
+    </section>
+
+    <!-- 3. One ride, drawn as you scroll -->
+    <section class="ride" id="ride" aria-labelledby="ride-title">
+      <div class="ride__sticky">
+        <div class="wrap ride__grid">
+          <div class="ride__copy">
+            <p class="eyebrow" id="ride-title" data-en="One ride, four moments">Μία διαδρομή, τέσσερις στιγμές</p>
+            <p class="ride__count"><span id="ride-n">01</span><span class="ride__of">/04</span></p>
+            <ol class="ride__steps">
+              <li class="is-on">
+                <h2 data-en="A passenger gets in.">Μπαίνει επιβάτης.</h2>
+                <p data-en="The motion sensor wakes the screen. No passenger, no ads, and no wasted plays.">Ο αισθητήρας κίνησης ξυπνά την οθόνη. Χωρίς επιβάτη, καμία διαφήμιση και καμία χαμένη προβολή.</p>
+              </li>
+              <li>
+                <h2 data-en="The ad fits the street.">Η διαφήμιση ταιριάζει στον δρόμο.</h2>
+                <p data-en="Area, time and weather change with the ride. The shop around the corner plays when the taxi passes by.">Περιοχή, ώρα και καιρός αλλάζουν με τη διαδρομή. Το μαγαζί της γειτονιάς παίζει όταν το ταξί περνάει από εκεί.</p>
+              </li>
+              <li>
+                <h2 data-en="The passenger taps.">Ο επιβάτης πατάει.</h2>
+                <p data-en="An offer opens on the screen with a unique code. Scan the QR, or keep the code for the shop.">Μια προσφορά ανοίγει στην οθόνη με μοναδικό κωδικό. Σκανάρει το QR ή κρατάει τον κωδικό για το μαγαζί.</p>
+              </li>
+              <li>
+                <h2 data-en="You see the numbers.">Εσύ βλέπεις τα νούμερα.</h2>
+                <p data-en="Presence, completed views, area and time, touches and codes used.">Παρουσία, ολοκληρωμένες προβολές, περιοχή και ώρα, αγγίγματα και κωδικοί.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="ride__map" aria-hidden="true">
+            <svg viewBox="0 0 600 600" class="map" id="map">
+              <defs>
+                <radialGradient id="taxiGlow"><stop offset="0" stop-color="#FFD52D" stop-opacity=".9"/><stop offset="1" stop-color="#FFD52D" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g class="map__streets">
+                <path d="M0 120 L600 70 M0 260 L600 230 M0 410 L600 380 M0 540 L600 520 M90 0 L60 600 M210 0 L240 600 M360 0 L330 600 M500 0 L530 600 M0 0 L600 600 M0 600 L380 0"/>
+                <path class="map__minor" d="M0 190 L600 150 M0 330 L600 305 M0 475 L600 450 M150 0 L150 600 M290 0 L280 600 M430 0 L440 600 M560 0 L560 600"/>
+              </g>
+              <path class="map__route-bg" d="M70 530 C150 500 120 400 220 360 S340 300 300 210 S360 90 520 80"/>
+              <path class="map__route" id="route" d="M70 530 C150 500 120 400 220 360 S340 300 300 210 S360 90 520 80"/>
+              <g id="stops"></g>
+              <circle class="map__glow" id="taxi-glow" r="46" fill="url(#taxiGlow)"/>
+              <g id="taxi"><rect x="-13" y="-8" width="26" height="16" rx="5" fill="#FFD52D"/><rect x="-6" y="-12" width="12" height="5" rx="2" fill="#FFD52D"/><rect x="-9" y="-5" width="18" height="5" rx="1.5" fill="#0a0a0a"/></g>
+            </svg>
+          </div>
+        </div>
+        <div class="ride__bar"><span id="ride-bar"></span></div>
+      </div>
+    </section>
+
+    <!-- 4. Numbers you can check -->
+    <section class="numbers" id="numbers" aria-label="Η οθόνη σε νούμερα">
+      <div class="wrap numbers__grid">
+        <div class="num"><p class="num__big"><span class="count" data-to="12.2" data-dec="1">12,2</span><small>″</small></p><p data-en="touch screen, IPS, anti-glare">οθόνη αφής IPS, αντιθαμβωτική</p></div>
+        <div class="num"><p class="num__big"><span class="count" data-to="2">2</span></p><p data-en="screens in every taxi">οθόνες σε κάθε ταξί</p></div>
+        <div class="num"><p class="num__big num__big--res">1920<small>×</small>1200</p><p data-en="pixels, 16:10">pixels, 16:10</p></div>
+        <div class="num num--zero"><p class="num__big"><span class="count" data-to="0" data-from="9">0</span></p><p data-en="ads played to an empty back seat">διαφημίσεις σε άδειο πίσω κάθισμα</p></div>
+      </div>
+    </section>
+
+    <!-- 5. The real screen on a real headrest -->
+    <section class="band" id="device" aria-labelledby="device-title">
+      <div class="wrap device-sec">
+        <div class="device-sec__head">
+          <p class="eyebrow" data-en="The hardware">Το hardware</p>
+          <h2 class="big" id="device-title" data-en="This is the screen.">Αυτή είναι η οθόνη.</h2>
+        </div>
+        <figure class="incar reveal" id="incar">
+          <div class="incar__stage">
+            <img src="assets/screen/headrest-1228.webp?v=2" width="615" height="419" alt="Η οθόνη Lumo 12,2 ιντσών στερεωμένη στο προσκέφαλο του συνοδηγού, όπως τη βλέπει ο επιβάτης" data-en-alt="The 12.2-inch Lumo screen mounted on the front passenger headrest, as the passenger sees it" loading="lazy">
+            <div class="incar__screen" aria-hidden="true">
+              <div class="ms__side">
+                <svg class="ms__logo"><use href="#lumo-logo"/></svg>
+                <p class="ms__time">18:40</p>
+                <p class="ms__place">Πλάκα, 21°C</p>
+                <svg class="ms__qr"><use href="#qr"/></svg>
+              </div>
+              <div class="ms__ads">
+                <div class="ms__ad ms__ad--a"><span>Αστέρι Rooftop</span><b>Κοκτέιλ με θέα<br>την Ακρόπολη.</b><i>Πάτα για −15%</i></div>
+                <div class="ms__ad ms__ad--b"><span>Το Κάρβουνο</span><b>Πεινάς; Σουβλάκι,<br>300 μ. από εδώ.</b><i>Δωρεάν πατάτες</i></div>
+                <div class="ms__ad ms__ad--c"><svg><use href="#lumo-logo"/></svg><b>Αυτή η θέση<br>είναι δική σου.</b></div>
+              </div>
+              <div class="ms__bar"><span></span><svg><use href="#lumo-logo"/></svg><span></span></div>
+            </div>
+          </div>
+          <figcaption><span class="pill__dot"></span><span data-en="The 12.2-inch screen on the passenger headrest, at the passenger's eye level.">Η οθόνη 12,2″ στο προσκέφαλο του συνοδηγού, στο ύψος του ματιού του επιβάτη.</span></figcaption>
+        </figure>
+        <ol class="parts reveal">
+          <li><b>01</b><p data-en="Area, time and weather. They change with the ride.">Περιοχή, ώρα και καιρός. Αλλάζουν με τη διαδρομή.</p></li>
+          <li><b>02</b><p data-en="A 12.2-inch IPS touch screen, 16:10, 1920 × 1200, with anti-glare glass. Two in every taxi.">Οθόνη αφής IPS 12,2 ιντσών, 16:10, 1920 × 1200, με αντιθαμβωτικό τζάμι. Δύο σε κάθε ταξί.</p></li>
+          <li><b>03</b><p data-en="One ad at a time. The whole surface is yours.">Μία διαφήμιση τη φορά. Όλη η επιφάνεια είναι δική σου.</p></li>
+          <li><b>04</b><p data-en="The bar belongs to the passenger: volume on the left, brightness on the right. Try it at the top of the page.">Η μπάρα ανήκει στον επιβάτη: ένταση αριστερά, φωτεινότητα δεξιά. Δοκίμασέ τη στην αρχή της σελίδας.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Who are you: a bento of doors -->
+    <section class="band" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow" data-en="Pick your door">Διάλεξε πόρτα</p>
+          <h2 class="big" id="who-title" data-en="What brings you here?">Τι σε φέρνει εδώ;</h2>
+        </div>
+        <div class="bento reveal">
+          <article class="tile tile--photo tile--brands spot" id="brands">
+            <img src="assets/city/syntagma-800.webp" srcset="assets/city/syntagma-800.webp 800w, assets/city/syntagma-1600.webp 1600w" sizes="(max-width: 860px) 92vw, 760px" alt="Κίτρινα ταξί μπροστά από τη Βουλή, στο Σύνταγμα" data-en-alt="Yellow taxis in front of Parliament, Syntagma" loading="lazy" width="1600" height="1067">
+            <div class="tile__body">
+              <p class="tile__tag"><svg><use href="#i-mega"/></svg><span data-en="Brands and agencies">Brands και agencies</span></p>
+              <h3 data-en="National brands and agencies">Μεγάλα brands και agencies</h3>
+              <ul class="ticks">
+                <li data-en="Media kit: sales deck, case study, templates and guidelines">Media kit: sales deck, case study, templates και guidelines</li>
+                <li data-en="Spec sheet and screen safe areas in Figma">Spec sheet και safe areas της οθόνης σε Figma</li>
+                <li data-en="An offer within 24 hours of our meeting">Προσφορά μέσα σε 24 ώρες από τη συνάντηση</li>
+              </ul>
+              <a href="#contact" class="btn" data-role="agency" data-en="Request the media kit">Ζήτα το media kit</a>
+            </div>
+          </article>
+          <article class="tile tile--photo tile--local spot" id="local">
+            <img src="assets/city/exarchia-800.webp" srcset="assets/city/exarchia-800.webp 450w, assets/city/exarchia-1600.webp 899w" sizes="(max-width: 860px) 92vw, 420px" alt="Γειτονιά της Αθήνας με πολυκατοικίες και τέντες" data-en-alt="An Athens neighbourhood street with balconies and awnings" loading="lazy" width="899" height="1600">
+            <div class="tile__body">
+              <p class="tile__tag"><svg><use href="#i-shop"/></svg><span data-en="Local shops">Μαγαζιά της γειτονιάς</span></p>
+              <h3 data-en="Local businesses">Τοπικές επιχειρήσεις</h3>
+              <ul class="ticks">
+                <li data-en="Your ad on the taxis that pass through your neighbourhood">Η διαφήμισή σου στα ταξί που περνούν από τη γειτονιά σου</li>
+                <li data-en="A unique code, so you know who came because of the screen">Ένας μοναδικός κωδικός, για να ξέρεις ποιος ήρθε από την οθόνη</li>
+              </ul>
+              <a href="#contact" class="btn btn--light" data-role="business" data-en="Talk to us">Μίλα μαζί μας</a>
+            </div>
+          </article>
+          <a class="tile tile--yellow spot" href="#owners">
+            <svg class="tile__icon"><use href="#i-wheel"/></svg>
+            <h3 data-en="I drive a taxi">Οδηγώ ταξί</h3>
+            <p data-en="Terms, installation and support.">Όροι, εγκατάσταση και υποστήριξη.</p>
+            <svg class="tile__go"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="tile tile--line spot" href="#device">
+            <svg class="tile__icon"><use href="#i-seat"/></svg>
+            <h3 data-en="I ride taxis">Μπαίνω σε ταξί</h3>
+            <p data-en="See what the screen shows and what you control.">Δες τι δείχνει η οθόνη και τι ελέγχεις εσύ.</p>
+            <svg class="tile__go"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Live measurement, printed like a taxi receipt -->
+    <section class="band" id="measure">
+      <div class="wrap measure">
+        <div class="measure__copy">
+          <p class="eyebrow" data-en="Live, on this page">Ζωντανά, σε αυτή τη σελίδα</p>
+          <h2 class="big" data-en="We only promise what we measure.">Υποσχόμαστε μόνο ό,τι μετράμε.</h2>
+          <p class="lede" data-en="To show you, we are measuring you. Now, on this page, the way we measure a passenger.">Για να το δεις, μετράμε εσένα. Τώρα, σε αυτή τη σελίδα, όπως μετράμε έναν επιβάτη.</p>
+          <p class="note" data-en="These numbers come from this visit and stay on your device.">Τα νούμερα είναι από αυτή την επίσκεψη και μένουν στη συσκευή σου.</p>
+        </div>
+        <div class="receipt reveal" id="receipt">
+          <div class="receipt__paper ledger">
+            <svg class="receipt__logo" aria-hidden="true"><use href="#lumo-logo"/></svg>
+            <p class="receipt__title" data-en="RIDE RECEIPT">ΑΠΟΔΕΙΞΗ ΔΙΑΔΡΟΜΗΣ</p>
+            <p class="receipt__meta"><span id="r-date"></span><span><span class="live-dot"></span> LIVE</span></p>
+            <dl class="receipt__rows" aria-label="Τι μετράμε και η δική σου τιμή">
+              <div><dt data-en="Passenger present">Παρουσία επιβάτη</dt><dd class="live" id="m-presence">…</dd></div>
+              <div><dt data-en="Views">Προβολή</dt><dd class="live" id="m-view">…</dd></div>
+              <div><dt data-en="Area and time">Περιοχή και ώρα</dt><dd class="live" id="m-area">…</dd></div>
+              <div><dt data-en="Interaction">Αλληλεπίδραση</dt><dd class="live" id="m-touch">…</dd></div>
+              <div class="receipt__total"><dt data-en="Result">Αποτέλεσμα</dt><dd class="live live--code" id="m-code">…</dd></div>
+            </dl>
+            <div class="receipt__bars" id="r-bars" aria-hidden="true"></div>
+            <p class="receipt__thanks" data-en="THANK YOU FOR RIDING">ΕΥΧΑΡΙΣΤΟΥΜΕ ΓΙΑ ΤΗ ΔΙΑΔΡΟΜΗ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Campaign path -->
+    <section class="band" id="process">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="eyebrow" data-en="For advertisers">Για διαφημιζόμενους</p>
+          <h2 class="big" data-en="How a campaign runs.">Πώς τρέχει μια καμπάνια.</h2>
+        </div>
+        <ol class="path reveal">
+          <li><span class="path__n">01</span><h3>Brief</h3><p data-en="What we measure, how, where the data comes from and who keeps it.">Τι μετράμε, πώς, από πού έρχονται τα δεδομένα και σε ποιον μένουν.</p></li>
+          <li><span class="path__n">02</span><h3 data-en="Material">Υλικό</h3><p data-en="You deliver to the spec sheet; we check it on a real screen.">Παραδίδεις με βάση το spec sheet. Το ελέγχουμε σε πραγματική οθόνη.</p></li>
+          <li><span class="path__n">03</span><h3 data-en="On the road">Στον δρόμο</h3><p data-en="Your ad plays in the taxis, only when a passenger is there.">Η διαφήμισή σου παίζει στα ταξί, μόνο όταν υπάρχει επιβάτης.</p></li>
+          <li><span class="path__n">04</span><h3>Debrief</h3><p data-en="Our measurements and your feedback.">Οι μετρήσεις μας και η γνώμη σου.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. Owners: the yellow moment -->
+    <section class="owners" id="owners">
+      <div class="owners__check" aria-hidden="true"></div>
+      <div class="wrap owners__in">
+        <h2 class="owners__title" data-en="A screen in your taxi.">Μια οθόνη στο ταξί σου.</h2>
+        <div class="trio reveal">
+          <div><span>01</span><h3 data-en="Agreement">Συμφωνία</h3><p data-en="Terms for operation, payment and leaving.">Όροι λειτουργίας, πληρωμής και αποχώρησης.</p></div>
+          <div><span>02</span><h3 data-en="Installation">Εγκατάσταση</h3><p data-en="We take care of it, on your schedule, at no cost to you.">Την αναλαμβάνουμε εμείς, στο δικό σου χρονοδιάγραμμα, χωρίς κανένα κόστος για σένα.</p></div>
+          <div><span>03</span><h3 data-en="Support">Υποστήριξη</h3><p data-en="A message or a call, whenever you need it.">Ένα μήνυμα ή ένα τηλεφώνημα, όποτε το χρειαστείς.</p></div>
+        </div>
+        <a href="#contact" class="btn btn--dark btn--big magnet" data-role="owner" data-en="Put a screen in my taxi">Θέλω οθόνη στο ταξί μου</a>
+      </div>
+      <div class="owners__check owners__check--b" aria-hidden="true"></div>
+    </section>
+
+    <!-- 10. Contact -->
+    <section class="band contact-sec" id="contact">
+      <div class="wrap">
+        <h2 class="mega" data-en='Book a <em>demo.</em>'>Κλείσε <em>demo.</em></h2>
+        <div class="contact">
+          <div class="contact__copy">
+            <p class="lede" data-en="We bring the screen to you. You'll have an offer within 24 hours.">Φέρνουμε την οθόνη σε σένα. Την προσφορά την έχεις μέσα σε 24 ώρες.</p>
+            <p class="mail"><span data-en="Or write to">Ή γράψε στο</span> <a id="mail-link" href="mailto:hello@lumomedia.gr">hello@lumomedia.gr</a></p>
+          </div>
+          <div class="panel">
+          <form class="form" id="contact-form" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label for="f-name" data-en="Name">Όνομα</label>
+                <input id="f-name" name="name" required autocomplete="name">
+                <p class="field__error" id="f-name-error" data-en="Add your name so we know who to reply to.">Γράψε το όνομά σου, για να ξέρουμε σε ποιον απαντάμε.</p>
+              </div>
+              <div class="field">
+                <label for="f-contact" data-en="Email or phone">Email ή τηλέφωνο</label>
+                <input id="f-contact" name="contact" required autocomplete="email" inputmode="email">
+                <p class="field__error" id="f-contact-error" data-en="Add an email or a phone number so we can reply.">Γράψε ένα email ή ένα τηλέφωνο, για να σου απαντήσουμε.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-company" data-en="Company">Εταιρία</label>
+              <input id="f-company" name="company" autocomplete="organization">
+            </div>
+            <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <fieldset class="roles">
+              <legend data-en="I am">Είμαι</legend>
+              <label><input type="radio" name="role" value="agency" checked><span data-en="Brand or agency">Brand ή agency</span></label>
+              <label><input type="radio" name="role" value="business"><span data-en="Local business">Τοπική επιχείρηση</span></label>
+              <label><input type="radio" name="role" value="owner"><span data-en="Taxi owner">Ιδιοκτήτης ταξί</span></label>
+            </fieldset>
+            <div class="field">
+              <label for="f-message" data-en="Message">Μήνυμα</label>
+              <textarea id="f-message" name="message" rows="4" required></textarea>
+              <p class="field__error" id="f-message-error" data-en="Write a line about what you need.">Γράψε μια γραμμή για το τι χρειάζεσαι.</p>
+            </div>
+            <button class="btn" type="submit" id="f-send" data-en="Send">Αποστολή</button>
+            <p class="form__status" id="f-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="sent" id="sent" hidden>
+            <h3 data-en="Thank you, we got it.">Ευχαριστούμε, το λάβαμε.</h3>
+            <p data-en="We'll reply within 24 hours.">Θα σου απαντήσουμε μέσα σε 24 ώρες.</p>
+            <div class="sent__actions">
+              <button class="link" type="button" id="sent-edit" data-en="Send another message">Στείλε κι άλλο μήνυμα</button>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p>© <span id="year">2026</span> LUMO MEDIA Ε.Ε., <span data-en="Athens">Αθήνα</span>. <a href="mailto:hello@lumomedia.gr">hello@lumomedia.gr</a> · <a href="privacy.html" data-en="Privacy">Απόρρητο</a></p>
+      <p class="foot__credit" data-en="The ads on this page are samples for imaginary businesses. Photos: Pexels.">Οι διαφημίσεις της σελίδας είναι δείγματα για φανταστικές επιχειρήσεις. Φωτογραφίες: Pexels.</p>
+      <svg class="foot__mark" aria-hidden="true"><use href="#lumo-logo"/></svg>
+    </div>
+  </footer>
+
+  <script src="main.js?v=88"></script>
+</body>
+</html>
