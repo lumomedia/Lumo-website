@@ -140,7 +140,7 @@
 .is-intro .ad__qrcard { display: none; }
 .ad__qrcard .qr { width: 13cqw; height: 13cqw; fill: #111; }
 .ad__qrcard b { font-size: 1.55cqw; line-height: 1.2; }
-.ad__qrcard small { font-family: var(--mono); font-size: 1.25cqw; letter-spacing: .06em; padding: .3cqw .9cqw; border-radius: .8cqw; border: .15cqw dashed #111; }
+.ad__qrcard small { white-space: nowrap; font-family: var(--mono); font-size: 1.15cqw; letter-spacing: .06em; padding: .3cqw .9cqw; border-radius: .8cqw; border: .15cqw dashed #111; }
 .is-result .sc__orb { top: 13cqw; }
 .is-night.is-result .sc__orb { top: 7cqw; }
 .ad__tag { z-index: 4; }
@@ -149,3 +149,8 @@
   .sc__jet { animation: none; transform: translate(52cqw, 12cqw) rotate(-11deg) scale(.85); }
   .sc__grain { animation: none; }
 }
+
+/* Η πλαϊνή στήλη χωρά πάντα, για να μην κόβεται η κάτω μπάρα με το λογότυπο */
+.demo .screen { grid-template-rows: minmax(0, 1fr) 13%; }
+.demo .screen__side { gap: 2.2cqw; padding-top: 3.2cqw; padding-bottom: 2.4cqw; min-height: 0; overflow: hidden; }
+.demo .side__qr .qr { width: 10.5cqw; height: 10.5cqw; }

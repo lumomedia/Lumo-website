@@ -2,12 +2,24 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // Κάθε επιλογή: [κουμπί, πρόταση τη μέρα, πρόταση τη νύχτα]
+  // Κάθε απάντηση έχει δικό της αποτέλεσμα: κείμενο μέρας/νύχτας, λίστα, QR και κωδικό
   const Q = [
-    ["Αύριο το πρωί", "Κοιμήσου 10 λεπτά από το αεροδρόμιο.", "Μην ξυπνήσεις στις 3. Κοιμήσου 10 λεπτά από το ATH."],
-    ["Με ανταπόκριση", "Ανάμεσα σε δύο πτήσεις, ένα διαμέρισμα 100 μ. από τη θάλασσα.", "Ανταπόκριση αύριο; Κοιμήσου δίπλα στο ATH, όχι στο κέντρο."],
-    ["Με οικογένεια", "Βίλα με ιδιωτική πισίνα, λίγα λεπτά από το ATH.", "Όλη η οικογένεια στο κρεβάτι, λίγα λεπτά από το ATH."],
-    ["Για δουλειά", "Check-in με κωδικό και transfer όποτε το χρειαστείς.", "Αργά από το meeting; Check-in με κωδικό, χωρίς ρεσεψιόν."]
+    { btn: "Αύριο το πρωί", label: "ΠΡΩΙΝΗ ΠΤΗΣΗ",
+      day: "Κοιμήσου 10 λεπτά από το αεροδρόμιο.", night: "Μην ξυπνήσεις στις 3. Κοιμήσου 10 λεπτά από το ATH.",
+      list: [["10 λεπτά", "από το ATH"], ["Check-in", "με κωδικό, όποια ώρα"], ["Shuttle 24/7", "για την πτήση σου"]],
+      qr: "Σκάναρε για δωμάτιο απόψε", code: "LUMO-EARLY" },
+    { btn: "Με ανταπόκριση", label: "ΑΝΤΑΠΟΚΡΙΣΗ",
+      day: "Ανάμεσα σε δύο πτήσεις, ένα διαμέρισμα 100 μ. από τη θάλασσα.", night: "Ανταπόκριση αύριο; Κοιμήσου δίπλα στο ATH, όχι στο κέντρο.",
+      list: [["Nautilus", "100 μ. από τη θάλασσα"], ["Shuttle", "από και προς το ATH"], ["Self check-in", "χωρίς αναμονή"]],
+      qr: "Σκάναρε για μία νύχτα", code: "LUMO-CONNECT" },
+    { btn: "Με οικογένεια", label: "ΟΙΚΟΓΕΝΕΙΑ",
+      day: "Βίλα με ιδιωτική πισίνα, λίγα λεπτά από το ATH.", night: "Όλη η οικογένεια στο κρεβάτι, λίγα λεπτά από το ATH.",
+      list: [["Komos Villas", "με ιδιωτική πισίνα"], ["Nami Villa", "δίπλα στη θάλασσα"], ["Αρτέμιδα", "κοντά στο ATH"]],
+      qr: "Σκάναρε για βίλα", code: "LUMO-FAMILY" },
+    { btn: "Για δουλειά", label: "BUSINESS",
+      day: "Check-in με κωδικό και transfer όποτε το χρειαστείς.", night: "Αργά από το meeting; Μπες με κωδικό, όποια ώρα.",
+      list: [["Smart διαμερίσματα", "Noma & Zed"], ["Check-in", "χωρίς ρεσεψιόν"], ["Transfer", "24/7"]],
+      qr: "Σκάναρε για κράτηση", code: "LUMO-WORK" }
   ];
   const DAY = {
     time: "16:40", sky: "Προς αεροδρόμιο · 14°C", chip: "Αττική Οδός · προς ATH",
@@ -22,7 +34,7 @@
     qr: "Σκάναρε για κράτηση απόψε", code: "Κωδικός: LUMONIGHT"
   };
 
-  $("d-opts").innerHTML = Q.map((o, n) => `<button type="button" data-i="${n}"><span>0${n + 1}</span>${esc(o[0])}</button>`).join("");
+  $("d-opts").innerHTML = Q.map((o, n) => `<button type="button" data-i="${n}"><span>0${n + 1}</span>${esc(o.btn)}</button>`).join("");
 
   const ad = $("d-ad");
   const S = { night: false, pick: null };
@@ -41,9 +53,12 @@
     $("d-qr").textContent = M.qr;
     $("d-code").textContent = M.code;
     if (S.pick === null) return;
-    $("d-r-label").textContent = M.label;
-    $("d-r").textContent = Q[S.pick][S.night ? 2 : 1];
-    $("d-today").innerHTML = M.list.map(m => `<li>${esc(m[0])}<span>${esc(m[1])}</span></li>`).join("");
+    const o = Q[S.pick];
+    $("d-r-label").textContent = `AIRSTAY · ${o.label}`;
+    $("d-r").textContent = S.night ? o.night : o.day;
+    $("d-today").innerHTML = o.list.map(m => `<li>${esc(m[0])}<span>${esc(m[1])}</span></li>`).join("");
+    $("d-qr").textContent = o.qr;
+    $("d-code").textContent = `Κωδικός: ${o.code}`;
   }
   const endIntro = () => ad.classList.remove("is-intro");
   const introTimer = setTimeout(endIntro, 4600);
