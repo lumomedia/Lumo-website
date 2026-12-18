@@ -52,6 +52,7 @@ rep = [
     ('aria-label="Κάθε διαδρομή, μια βιτρίνα.">Κάθε διαδρομή, μια βιτρίνα.</h1>',
      'aria-label="Every ride, a shop window.">Every ride, a shop window.</h1>'),
     ('<a class="skip" href="#who"', '<a class="skip" href="#who"'),
+    ('href="../privacy.html"', 'href="../privacy.html#en"'),
 ]
 for a, b in rep:
     if a not in s:
