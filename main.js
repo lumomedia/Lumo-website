@@ -326,10 +326,10 @@ stopsG.innerHTML = STOPS.map((s, i) => {
   const p = route.getPointAtLength(routeLen * s.at);
   const last = i === STOPS.length - 1;
   const tx = last ? 0 : 22, ty = last ? 44 : 8, anchor = last ? "middle" : "start";
-  return `<g class="stop" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle r="11"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${s.el}</text></g>`;
+  return `<g class="stop" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle class="stop__ping" r="11"/><circle r="11"/><text x="${tx}" y="${ty}" text-anchor="${anchor}">${s.el}</text></g>`;
 }).join("");
 const stopEls = $$(".stop", stopsG);
-let rideStep = -1, rideP = -1;
+let rideStep = -1, rideP = -1, rideCur = -1, rideRaf = 0;
 const rideStatic = reduceMotion;
 if (rideStatic) ride.classList.add("ride--static");
 
@@ -343,12 +343,23 @@ function renderRide(force = false) {
   }
   if (!force && Math.abs(p - rideP) < 0.001) return;
   rideP = p;
+  // The taxi glides toward the scroll position instead of jumping with each wheel step.
+  if (force || rideStatic || rideCur < 0) { rideCur = p; drawRide(p); return; }
+  if (!rideRaf) rideRaf = requestAnimationFrame(rideGlide);
+}
+function rideGlide() {
+  rideCur += (rideP - rideCur) * 0.12;
+  if (Math.abs(rideP - rideCur) < 0.0004) rideCur = rideP;
+  drawRide(rideCur);
+  rideRaf = rideCur === rideP ? 0 : requestAnimationFrame(rideGlide);
+}
+function drawRide(p) {
   const d = Math.min(1, p * 1.06);
   route.style.strokeDashoffset = routeLen * (1 - d);
-  const at = route.getPointAtLength(routeLen * d), ahead = route.getPointAtLength(Math.min(routeLen, routeLen * d + 2));
+  const at = route.getPointAtLength(routeLen * d), ahead = route.getPointAtLength(Math.min(routeLen, routeLen * d + 8));
   const ang = Math.atan2(ahead.y - at.y, ahead.x - at.x) * 180 / Math.PI;
   taxi.setAttribute("transform", `translate(${at.x.toFixed(1)} ${at.y.toFixed(1)}) rotate(${(d >= 1 ? -5 : ang).toFixed(1)})`);
-  taxiGlow.setAttribute("cx", at.x.toFixed(1)); taxiGlow.setAttribute("cy", at.y.toFixed(1));
+  taxi.classList.toggle("is-parked", d >= 1); taxiGlow.setAttribute("cx", at.x.toFixed(1)); taxiGlow.setAttribute("cy", at.y.toFixed(1));
   stopEls.forEach((g, i) => g.classList.toggle("is-on", d >= STOPS[i].at - 0.005));
   rideBar.style.setProperty("--p", p);
   const step = rideStatic ? 3 : Math.min(3, Math.floor(p * 4.2));
